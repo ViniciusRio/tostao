@@ -53,7 +53,7 @@ O implementador abre o PR e escreve o handoff na descrição, com o formato de `
 ### 6. Modo reserva (limite do Claude Code)
 - O gatilho é ter **10% da cota restante**. O agente não lê a cota com segurança: ele para quando Vinícius avisa ou quando o Claude Code alerta.
 - Ele para num ponto limpo e escreve o handoff. Faz commit WIP na branch só se tiver autorização de commit para ela; sem autorização, deixa as mudanças na pasta de trabalho e o handoff diz isso.
-- O Codex assume o papel de implementador nessa branch (a exceção prevista no `AGENTS.md`) e continua a partir do handoff, de `git diff origin/main...HEAD` (o que já foi commitado na branch) e de `git diff` (o que ainda não foi).
+- O Codex assume o papel de implementador nessa branch (a exceção prevista no `AGENTS.md`) e continua a partir do handoff, de `git diff origin/main...HEAD` (o que já foi commitado na branch) e, para o que ainda não foi, de `git status --short` (inclusive arquivos não rastreados), `git diff --cached` e `git diff`.
 - PRs desse período recebem o label `sem-revisao-cruzada`. Quando o Claude Code voltar, revisa esses PRs com os papéis invertidos. Nada desse período vai para a `main` antes disso.
 - Confira que não há `ANTHROPIC_API_KEY` no ambiente, para não trocar a cobrança da assinatura pela da API.
 
