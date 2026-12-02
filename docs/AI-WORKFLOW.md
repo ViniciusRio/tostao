@@ -32,6 +32,7 @@ De tempos em tempos, inverta os papéis em uma tarefa para evitar pontos cegos.
 O implementador abre o PR e escreve o handoff na descrição, com o formato de `.github/pull_request_template.md`. Em "Arquivos alterados" e "Decisões", ligue código a conceito com `arquivo:linha`.
 
 ### 4. Revisar
+- Antes de revisar, `git fetch` e compare com `origin/main`: a `main` local pode estar atrasada e trazer para o diff commits já integrados.
 - O implementador dispara a revisão do Codex logo depois de abrir o PR (de spec, código ou documentação, inclusive de branch antiga reaberta), e também as rodadas seguintes, sem esperar pedido. Isso não autoriza merge.
 - No Claude Code, a revisão roda pelo agente `codex:codex-rescue` em modo somente leitura (os comandos `/codex:review` e `/codex:adversarial-review` só Vinícius dispara). Pelo CLI, use `--sandbox read-only`: a configuração padrão do Codex permite escrita.
 - O revisor começa pela spec da mudança e abre o código e as specs dos fluxos afetados pelo diff, mesmo que a spec não os cite. Não lê toda a documentação. Foco explícito em migração do Room, backup/restauração e dinheiro em centavos quando o diff tocar esses pontos.
@@ -43,15 +44,16 @@ O implementador abre o PR e escreve o handoff na descrição, com o formato de `
 - O resultado vai como comentário no PR ("Revisão do Codex, rodada N"), antes de reportar a Vinícius. Nada de revisão em arquivos do repositório.
 
 ### 5. Aprovar
-- Só Vinícius faz merge. O `gh` usa a conta dele e o GitHub não permite aprovar o próprio PR, então **o merge é a aprovação**.
-- A regra precisa de proteção na `main`: ruleset com PR obrigatório (0 aprovações), sem force-push e sem exclusão, valendo para administradores. Confira com `gh api repos/ViniciusRio/tostao/rules/branches/main`, que deve listar `pull_request`, `non_fast_forward` e `deletion`. Se a resposta for `[]`, nada impede push ou merge indevido: o `deny` de `.claude/settings.json` (quando existir na `main`) é local e contornável, e instrução no `AGENTS.md` é só contexto.
+- Só Vinícius faz merge. Nenhum agente faz merge, por nenhum meio, mesmo que o comando não esteja bloqueado. O GitHub não permite aprovar o próprio PR, então **o merge é a aprovação**.
+- O ruleset `protect-main` exige PR (0 aprovações) e bloqueia force-push e exclusão, sem bypass. Confira com `gh api repos/ViniciusRio/tostao/rules/branches/main`, que deve listar `pull_request`, `non_fast_forward` e `deletion`.
+- **Essas proteções não garantem a regra.** O ruleset não consegue exigir aprovação, e os agentes usam credenciais que conseguem fazer merge (a chave SSH e o token do `gh` de Vinícius). O `deny` de `.claude/settings.json` (quando estiver na `main`) é local e só cobre certos textos de comando. Só uma conta separada para os agentes, sem permissão de merge, garantiria a regra; até lá, ela depende de os agentes a seguirem.
 - **O merge não prova o teste no aparelho.** Em mudança de UI ou de Room, o teste no A26 acontece antes do merge.
 - **Release:** há usuário com dados reais. A versão nova é instalada por cima da anterior, com a mesma chave e o `versionCode` incrementado, e só depois do merge. Merge, instalação da release e arquivamento da change (`/openspec-archive-change`) são fases distintas; registre cada uma só depois de acontecer.
 
 ### 6. Modo reserva (limite do Claude Code)
 - O gatilho é ter **10% da cota restante**. O agente não lê a cota com segurança: ele para quando Vinícius avisa ou quando o Claude Code alerta.
 - Ele para num ponto limpo e escreve o handoff. Faz commit WIP na branch só se tiver autorização de commit para ela; sem autorização, deixa as mudanças na pasta de trabalho e o handoff diz isso.
-- O Codex continua sozinho a partir do handoff, de `git diff main...HEAD` (o que já foi commitado na branch) e de `git diff` (o que ainda não foi).
+- O Codex assume o papel de implementador nessa branch (a exceção prevista no `AGENTS.md`) e continua a partir do handoff, de `git diff origin/main...HEAD` (o que já foi commitado na branch) e de `git diff` (o que ainda não foi).
 - PRs desse período recebem o label `sem-revisao-cruzada`. Quando o Claude Code voltar, revisa esses PRs com os papéis invertidos. Nada desse período vai para a `main` antes disso.
 - Confira que não há `ANTHROPIC_API_KEY` no ambiente, para não trocar a cobrança da assinatura pela da API.
 
@@ -96,11 +98,10 @@ O [Kanzo](https://github.com/emanuele-em/kanzo) mostra o backlog e o andamento n
 
 ## Commits
 
-Conventional Commits em pt-BR (`feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`). O agente é identificado pelo trailer `Co-Authored-By`, não pelo prefixo; cada commit leva o trailer do agente que o escreveu:
+Conventional Commits em pt-BR (`feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`). O agente é identificado pelo trailer `Co-Authored-By`, não pelo prefixo; cada commit leva o trailer do agente que o escreveu, por exemplo:
 
 ```
 Co-Authored-By: Claude <noreply@anthropic.com>
-Co-Authored-By: Codex <noreply@openai.com>
 ```
 
 ## Economia de tokens

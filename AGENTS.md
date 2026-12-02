@@ -8,6 +8,7 @@ Claude Code implementa, Codex revisa somente leitura, Vinícius aprova e faz o m
 - Crie a branch (`feat/...`, `fix/...`, `chore/...`, `docs/...`) **antes** da primeira edição. Nunca trabalhe na `main`. Commit, push e PR só com autorização explícita.
 - **Pronto** = lint, testes e build verdes, rodados pelo implementador, e `STATUS.md` atualizado. O handoff vai na descrição do PR (`.github/pull_request_template.md`).
 - Só o Vinícius faz merge. Agente nunca faz merge, por nenhum meio.
+- Exceção, modo reserva: quando acaba a cota do Claude Code, o Codex vira implementador naquela branch. Os PRs dele recebem o label `sem-revisao-cruzada` e só vão para a `main` depois que o Claude Code os revisa com os papéis invertidos.
 
 ## Comandos
 ```bash
