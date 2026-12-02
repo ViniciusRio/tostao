@@ -3,16 +3,12 @@
 App Android de finanças pessoais, offline, em pt-BR. Kotlin, Jetpack Compose (Material 3) e Room. Sem servidor e sem conta.
 
 ## Fluxo de trabalho
-As regras abaixo valem por si (o documento de origem fica fora do repositório):
-- Uma mudança relevante começa por um change OpenSpec (`proposal.md`, `design.md`, `tasks.md`, specs). O Codex faz a revisão adversarial da spec, somente leitura, **antes** do código, e o Vinícius aprova. Tarefas triviais (typo, ajuste de uma linha) pulam a spec.
-- Crie a branch (`feat/...`, `fix/...`, `docs/...`) **antes** da primeira edição. Nunca trabalhe na `main`.
-- Marque o progresso no `tasks.md` do change.
-- **Pronto** = lint, testes e build verdes, rodados pelo implementador.
-- O handoff vai na descrição do PR: Objetivo, Branch e commit, Arquivos alterados, Decisões, Checagens rodadas, Dúvidas em aberto, Próxima ação.
-- O Codex revisa o diff do PR em modo somente leitura e classifica cada achado como Bloqueante (volta para correção) ou Sugestão (não bloqueia), registrado em comentário no PR. Cada rodada seguinte confere todos os achados anteriores contra o diff corrigido. São até 3 rodadas, e só se abre uma nova enquanto houver bloqueante ou parcial; depois da 3ª, o Vinícius decide.
-- Só o Vinícius faz merge. A `main` é protegida e exige PR.
-- Commits seguem Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), com o trailer `Co-Authored-By`.
-- Atualize o `STATUS.md` ao parar.
+Claude Code implementa, Codex revisa somente leitura, Vinícius aprova e faz o merge. Detalhes (etapas, handoff, rodadas de revisão, modo reserva, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+- Mudança relevante começa por um change OpenSpec, revisado pelo Codex e aprovado pelo Vinícius **antes** do código. Tarefas triviais (typo, ajuste de uma linha) pulam a spec.
+- Crie a branch (`feat/...`, `fix/...`, `chore/...`, `docs/...`) **antes** da primeira edição. Nunca trabalhe na `main`. Commit, push e PR só com autorização explícita.
+- **Pronto** = lint, testes e build verdes, rodados pelo implementador, e `STATUS.md` atualizado. O handoff vai na descrição do PR (`.github/pull_request_template.md`).
+- Só o Vinícius faz merge. Agente nunca faz merge, por nenhum meio.
+- Exceção, modo reserva: quando acaba a cota do Claude Code, o Codex vira implementador naquela branch. Os PRs dele recebem o label `sem-revisao-cruzada` e só vão para a `main` depois que o Claude Code os revisa com os papéis invertidos.
 
 ## Comandos
 ```bash
