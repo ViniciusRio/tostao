@@ -3,12 +3,12 @@
 App Android de finanças pessoais, offline, em pt-BR. Kotlin, Jetpack Compose (Material 3) e Room. Sem servidor e sem conta.
 
 ## Fluxo de trabalho
-Claude Code implementa, Codex revisa somente leitura, Vinícius aprova e faz o merge. Detalhes (etapas, handoff, rodadas de revisão, modo reserva, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
-- Mudança relevante começa por um change OpenSpec, revisado pelo Codex e aprovado pelo Vinícius **antes** do código. Tarefas triviais (typo, ajuste de uma linha) pulam a spec.
+Claude Code implementa, Codex revisa somente leitura (até 5 rodadas), AGY faz o QA de aceite com o app rodando, Vinícius aprova e faz o merge. Detalhes (etapas, handoff, rodadas de revisão, QA, modo reserva, Kanzo): [docs/AI-WORKFLOW.md](docs/AI-WORKFLOW.md).
+- Mudança relevante começa por um change OpenSpec, revisado pelo Codex e aprovado pelo Vinícius **antes** do código. Tarefas triviais (typo, ajuste de uma linha) pulam a spec. Mudança de processo ou documentação usa o plano aprovado por Vinícius, com a branch nomeada, como spec; o Codex a revisa no PR.
 - Crie a branch (`feat/...`, `fix/...`, `chore/...`, `docs/...`) **antes** da primeira edição. Nunca trabalhe na `main`. Commit, push e PR só com autorização explícita.
 - **Pronto** = lint, testes e build verdes, rodados pelo implementador, e `STATUS.md` atualizado. O handoff vai na descrição do PR (`.github/pull_request_template.md`).
 - Só o Vinícius faz merge. Agente nunca faz merge, por nenhum meio.
-- Exceção, modo reserva: quando acaba a cota do Claude Code, o Codex vira implementador naquela branch. Os PRs dele recebem o label `sem-revisao-cruzada` e só vão para a `main` depois que o Claude Code os revisa com os papéis invertidos.
+- Exceção, modo reserva: com 10% da cota do Claude Code, o AGY vira implementador naquela branch e o Codex segue revisando. Os PRs dele recebem o label `sem-qa-independente` e só vão para a `main` depois que o Claude Code roda os cenários de aceite.
 
 ## Comandos
 ```bash
