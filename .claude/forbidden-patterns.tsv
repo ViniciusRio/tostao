@@ -1,0 +1,2 @@
+# glob do arquivo	regex (ERE)	mensagem
+*.kt	fallbackToDestructiveMigration	Migrações do Room: nunca use fallbackToDestructiveMigration; escreva a migração e o teste de migração (AGENTS.md).
