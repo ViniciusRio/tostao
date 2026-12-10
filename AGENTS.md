@@ -21,7 +21,7 @@ Claude Code implementa, Codex revisa somente leitura (até 5 rodadas), AGY faz o
 openspec validate <change>
 ```
 Saída e testes (economia de tokens):
-- Rode com `set -o pipefail; <comando> -q 2>&1 | tail -50`.
+- Rode o Gradle com `set -o pipefail; ./gradlew <tarefa> -q 2>&1 | tail -50` (o `openspec validate` não aceita `-q`).
 - Durante o trabalho, teste focado: `./gradlew :app:testDebugUnitTest --tests "*MoneyTest*" -q`. A suíte completa roda uma vez, antes do handoff.
 - Se falhar, procure o erro (`grep -n "FAILED\|error:"`) antes de abrir o relatório. Nunca imprima o relatório HTML nem o logcat completo.
 
