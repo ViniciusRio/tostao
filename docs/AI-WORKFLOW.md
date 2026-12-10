@@ -229,7 +229,7 @@ A cada alguns ciclos, verifique:
 - Dados só sintéticos, criados no próprio debug ou por um backup de teste. Nunca restaure no debug um backup com dados reais.
 
 ### Aprovação
-- O ruleset `protect-main` exige PR (0 aprovações) e bloqueia force-push e exclusão, sem bypass: `gh api repos/ViniciusRio/tostao/rules/branches/main` deve listar `pull_request`, `non_fast_forward`, `deletion` e `required_status_checks` (`ci`).
+- O ruleset `protect-main` exige PR (0 aprovações) e bloqueia force-push e exclusão, sem bypass: `gh api repos/ViniciusRio/tostao/rules/branches/main` deve listar `pull_request`, `non_fast_forward`, `deletion` e `required_status_checks` (`ci` e `secrets`).
 - **Essas proteções não garantem a regra.** O ruleset não consegue exigir aprovação, e os agentes usam credenciais que conseguem fazer merge (a chave SSH e o token do `gh` de Vinícius). Só uma conta separada para os agentes, sem permissão de merge, garantiria a regra.
 - **O merge não prova o teste no aparelho.** Em mudança de UI ou de Room, o teste no A26 acontece antes do merge.
 - **Release:** há usuário com dados reais. A versão nova é instalada por cima da anterior, com a mesma chave e o `versionCode` incrementado, e só depois do merge. Merge, instalação da release e arquivamento da change (`/openspec-archive-change`) são fases distintas.
